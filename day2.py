@@ -43,16 +43,40 @@ list = [
     (990, 1307),
     (73673424, 73819233),
 ]
-count = 0
-for x, y in list:
-    while x <= y:
-        piss = pow(10, round(((math.log10(x))+1) / 2))
-        if piss == 0:
-            piss = 1
-        numbermoment = x % piss
-        if str(numbermoment) + str(numbermoment) == str(x):
-            count += x
-            x += 1
-        else:
-            x += 1
+# for x, y in list:
+#     while x <= y:
+#         piss = pow(10, round(((math.log10(x))+1) / 2))
+#         if piss == 0:
+#             piss = 1
+#         numbermoment = x % piss
+#         if str(numbermoment) + str(numbermoment) == str(x):
+#             count += x
+#             x += 1
+#         else:
+#             x += 1
+# print('the epic number is:', count)
+count = 0 
+divlist = [] 
+mult = []
+spotnum = []
+fslur = 0
+for x, y in list: 
+    while x <= y: 
+        for i in range(1, len(str(x))): #check for divisors
+            if len(str(x)) % i == 0:
+                divlist = divlist + [i] #create list of divisors
+        for div in divlist: 
+            mult = mult + [len(str(x)) // div] #create list of multipliers
+            spotnum.append(str(x)[:div])
+        for a in mult:
+            mathed = str(spotnum[fslur]) * a #make da string
+            if mathed == str(x): #check if mathed string equals original number
+                count += x
+                break #break out of divisor loop if match found
+            fslur += 1    
+        x += 1
+        divlist = []
+        mult = []
+        spotnum = []
+        fslur = 0
 print('the epic number is:', count)
