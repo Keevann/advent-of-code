@@ -17,7 +17,7 @@ while row < len(fixed_list):
                 move += 1
         if fixed_list[row][spot] == "^" and fixed_list[row - 1][spot] == "|": #checks for split and beam from above
             if fixed_list[row][spot - 1] == "|" and fixed_list[row][spot + 1] == "|": 
-                split_check += 100
+                split_check += 1
             if fixed_list[row][spot - 1] == ".": #checks for empty space to the left
                 split_check += 1
                 fixed_list[row][spot - 1] = "|"
