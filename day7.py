@@ -8,7 +8,13 @@ with open(file_path, "r") as file:
 fixed_list.append(["&"] * len(fixed_list[0]))
 while row < len(fixed_list):
     while spot < len(fixed_list[row]):
-        if fixed_list[row][spot] == "^":
+        if fixed_list[row][spot] == "S":
+            fixed_list[row + 1][spot] = "|"
+            move = 2
+            while fixed_list[row + move][spot] == ".":
+                fixed_list[row + move][spot] = "|"
+                move += 1
+        if fixed_list[row][spot] == "^" and fixed_list[row - 1][spot] == "|":
             if fixed_list[row][spot - 1] == ".":
                 split_count += 1
                 fixed_list[row][spot - 1] = "|"
