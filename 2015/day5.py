@@ -42,6 +42,6 @@ for i in cleaned:
                 break
             else: 
                 move += 1
-    if pair_check == 1 and double_check == 1:
+    if pair_check >= 1 and double_check >= 1:
         nice_strings += 1
 print(nice_strings)
