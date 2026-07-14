@@ -43,4 +43,4 @@ for action, num1, num2 in fix_list:
                     lit_lights.remove(str(coorda1) + "," + str(coordb1))
                 coorda1 += 1
             coorda2 += 1
-print(len(lit_lights) + 1)
+print(len(lit_lights))
