@@ -29,14 +29,14 @@ for action, num1, num2 in fix_list:
                     lit_lights.remove(str(coorda1) + "," + str(coordb1))
                 coorda1 += 1
             coorda2 += 1
-    if action == "on":
+    elif action == "on":
         while coorda2 <= coordb2:
             while coorda1 <= coordb1:
                 if str(coorda1) + "," + str(coordb1) not in lit_lights:
                     lit_lights.append(str(coorda1) + "," + str(coordb1))
                 coorda1 += 1
             coorda2 += 1
-    if action == "off":
+    elif action == "off":
         while coorda2 <= coordb2:
             while coorda1 <= coordb1:
                 if str(coorda1) + "," + str(coordb1) in lit_lights:
