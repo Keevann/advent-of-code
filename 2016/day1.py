@@ -3,7 +3,6 @@ def epic():
         directions = file.read().replace(",", "").split()
     facing = 0; x = 0; y = 0; total = 0; locations = set()
     for move in directions:
-        turn = move[0]
         distance = int(move[1:])
         if move[0] == "R":
             facing += 90
