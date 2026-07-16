@@ -10,5 +10,6 @@ while column <= len(fix_list[0]) - 1:
         cur_row_set[cur_letter] = cur_row_set.get(cur_letter, 0) + 1
         row += 1
     column += 1
-    message += max(cur_row_set, key=cur_row_set.get)
+    # message += max(cur_row_set, key=cur_row_set.get)
+    message += min(cur_row_set, key=cur_row_set.get)
 print(message)
