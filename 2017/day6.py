@@ -1,6 +1,5 @@
 with open("day6list.txt") as file:
     numbers = list(map(int, file.read().split()))
-print(numbers)
 seen = []
 while tuple(numbers) not in seen:
     seen.append(tuple(numbers))
