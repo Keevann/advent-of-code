@@ -1,6 +1,5 @@
 claims = []
 seen_claims = {}
-did_overlap = False
 
 with open("day3list.txt") as file:
     for line in file:
@@ -28,11 +27,22 @@ for claim in claims:
             cur_y = claim[1] + y
             if (cur_x, cur_y) in seen_claims:
                 seen_claims[(cur_x, cur_y)] += 1
-                did_overlap = True
             else:
                 seen_claims[(cur_x, cur_y)] = 1
-    # if did_overlap == False:
-    #     print(claim[4])
-    #     quit()
 
-print(sum(1 for count in seen_claims.values() if count > 1))
+for claim in claims:
+    did_overlap = False
+    for x in range(claim[2]):
+        for y in range(claim[3]):
+            cur_x = claim[0] + x
+            cur_y = claim[1] + y
+            if seen_claims[(cur_x, cur_y)] > 1:
+                did_overlap = True
+                break
+        if did_overlap == True:
+            break
+    if did_overlap == False:
+        print(claim[4])
+        quit()
+
+# print(sum(1 for count in seen_claims.values() if count > 1))
