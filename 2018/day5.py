@@ -1,3 +1,7 @@
+import time
+
+start_time = time.perf_counter()
+
 with open("day5list.txt") as file:
     orig_polymers = list(file.read().strip())
 letters = ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z']
@@ -33,5 +37,8 @@ for cur_letter in letters:
     if cur_poly <= shortest_poly:
         shortest_poly = cur_poly
 
+end_time = time.perf_counter()
+execution_time = end_time - start_time
+print(execution_time)
 print(shortest_poly)
 
