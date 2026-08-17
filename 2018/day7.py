@@ -26,7 +26,7 @@ while len(finished) < 26:
     for letter in letters:
         if letter not in finished and all_finished(letter): # recreate the list every loop make me smile
             available_letters.add(letter)                   # anything in the list will always be checked with all_finished
-    cur_letter = sorted(available_letters)[0]               # so it will instantly process that one
-    finished.append(cur_letter)                             # add letter to the list of ones completed 
+    cur_letter = sorted(available_letters)[0]               # so it will instantly process the first one alphabetically 
+    finished.append(cur_letter)                             # and add that letter to the list of ones completed 
 
 print("".join(finished))
