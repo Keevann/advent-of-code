@@ -1,8 +1,8 @@
 grid_max = 0
 max_size = 0
-fuel_cells = []
-for y in range(0, 301):
-    for x in range(0, 301):
+fuel_cells = [[0] * 301 for _ in range(301)]
+for y in range(1, 301):
+    for x in range(1, 301):
         rack_id = x + 10
         power_level = rack_id * y
         power_plus_grid_serial = power_level + 3613 
@@ -11,7 +11,47 @@ for y in range(0, 301):
         final_step = hundredth_power - 5
         fuel_cells[y][x] = final_step
 
+sat = [[0] * 301 for _ in range(301)]
 
+for y in range(1, 301):
+    for x in range(1, 301):
+        sat[y][x] = (
+            fuel_cells[y][x]
+            + sat[y - 1][x]
+            + sat[y][x - 1]
+            - sat[y - 1][x - 1]
+        )
+
+best_power = -999999
+best_x = 0
+best_y = 0
+best_size = 0
+
+for size in range(1, 301):
+
+    for y in range(1, 302 - size):
+        for x in range(1, 302 - size):
+
+            x2 = x + size - 1
+            y2 = y + size - 1
+
+            total = (
+                sat[y2][x2]
+                - sat[y - 1][x2]
+                - sat[y2][x - 1]
+                + sat[y - 1][x - 1]
+            )
+
+            if total > best_power:
+                best_power = total
+                best_x = x
+                best_y = y
+                best_size = size
+
+print(f"{best_x},{best_y},{best_size}")
+
+# for y in range(0,300):
+#     for x in range(0, 300):
 
 
 # BAD BAD BAD BAD BAD
