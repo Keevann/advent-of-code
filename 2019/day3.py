@@ -29,8 +29,8 @@ wire2_coords = movement(directions[1])
 overlaps = set(wire1_coords) & set(wire2_coords)
 
 min_steps = min(
-    wire1_coords[point] + wire2_coords[point]
-    for point in overlaps
+    wire1_coords[total_steps] + wire2_coords[total_steps]
+    for total_steps in overlaps
 )
 
 print(min_steps)
