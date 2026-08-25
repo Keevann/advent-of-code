@@ -1,8 +1,14 @@
 def has_double(x):
-    for position in range(1, 6):
-        if x[position] == x[position - 1]:
+    for digits in set(x):
+        if x.count(digits) == 2:
             return True
     return False
+
+# def has_double(x):
+#     for position in range(1, 6):
+#         if x[position] == x[position - 1]:
+#             return True
+#     return False
 
 def has_ascend(x):
     for position in range(1, 6):
