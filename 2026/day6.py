@@ -44,3 +44,8 @@ for y in range(1, len(grid)):
         grid_solve(y, x)
 
 print(grid[y_len // 2][x_len // 2])
+
+with open("day6grid.txt", "w") as file:
+    for row in grid:
+        line = " ".join(f"`{val}`" for val in row)
+        file.write(line + "\n")
