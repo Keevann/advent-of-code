@@ -18,7 +18,7 @@ def tlc2trc(y, x):
 def trc2brc(y, x, y_rotate, x_rotate):
     cur_y = y + x_rotate
     cur_x = x - y_rotate
-    if  cur_y < 0 or y_len <= cur_y or cur_x < 0 or x_len <= cur_x:
+    if  y_len <= cur_y < 0 or y_len <= cur_y or cur_x < 0 or x_len <= cur_x:
             return 0
     elif trees[cur_y][cur_x] == "#":
         return brc2blc(cur_y, cur_x, y_rotate, x_rotate)
